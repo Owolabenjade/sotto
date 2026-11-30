@@ -11,7 +11,7 @@ AKINDO flow (observed): "Submit" says "No products to submit" until a team page 
 |---|---|
 | GitHub | https://github.com/Owolabenjade/sotto |
 | Live demo | https://sotto-ivory.vercel.app |
-| Demo video | VIDEO_URL (YouTube, unlisted; file `.video/sotto-demo.mp4`, 2:39, screen recording of the live product, captions `.video/sotto-demo.srt`) |
+| Demo video | https://youtu.be/qERrBKdCIKI (YouTube, unlisted; file `.video/sotto-demo.mp4`, 2:39, screen recording of the live product, captions `.video/sotto-demo.srt`) |
 | Slide deck | https://github.com/Owolabenjade/sotto/blob/main/docs/sotto-deck.pdf (upload `docs/sotto-deck.pdf` if the form takes a file) |
 | Contract (Midnight Preview) | 078fa4f33ac3aff1b1540d35a338f3651652c419f1631e0d1224117ab9814624 |
 | Cover image | `docs/deck/img/cover.png` (1920x1080) |
@@ -46,7 +46,7 @@ Sotto is new in Wave 3: nothing existed before 16 November 2026 (the test and wa
 - **Deployed on Midnight Preview** (contract 078fa4f3…9814624, 6 members, 2 cases). The public counter at sotto-ivory.vercel.app reads it from the indexer with no wallet.
 - **Browser filing through the Lace DApp connector**, checked with a real wallet on Preview; the officer decrypted, acknowledged and answered it. Officer CLI for enrol, acknowledge, ask and close.
 - **Performance:** switching to the circuit-friendly transientHash made the circuits 4 to 12 times smaller (fileReport prover key 45 MB to 11 MB); filing a report takes 26.8 s on the local network.
-- **Proof for every claim:** evidence log (`ops/EVIDENCE.md`) and claims ledger (`ops/CLAIMS.md`); slide deck and a 3-minute demo video.
+- **Proof for every claim:** evidence log (`ops/EVIDENCE.md`) and claims ledger (`ops/CLAIMS.md`); slide deck and a 2:39 demo video of the live product.
 
 ## Next milestone (Wave 3 theme: real users, commercial viability)
 
@@ -74,8 +74,8 @@ Midnight, Compact, zero-knowledge proofs, Midnight.js, Lace, TypeScript, React, 
 | Check | Result |
 |---|---|
 | Live URL works logged out | OBSERVED 2026-11-30 (E-011); cold first load up to about 90 s, disclosed in the README |
-| Video plays logged out | pending upload |
-| Every link resolves | presubmit `--online` (see EVIDENCE after the final run) |
+| Video plays logged out | reachable logged out via YouTube oEmbed (E-012) |
+| Every link resolves | presubmit `--online`: 0 errors; midnight.network links answer 429 to scripts (E-012) |
 | Track musts: Compact contract compiles, midnightntwrk topic, Apache-2.0, repo, deck, video, progress description | contract compiles (E-004, E-010); topic set (I-002); LICENSE present; deck and video in this commit |
 | Teammates | solo |
 | Claims | every public claim has a CLAIMS row |

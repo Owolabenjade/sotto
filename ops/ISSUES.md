@@ -19,5 +19,5 @@ Status: todo | doing | blocked | done | parked | cut
 | I-012 | DUST sponsorship so the reporter's wallet never pays (private-party pattern) | agent | todo | M2 | Report filed from a zero-balance wallet with fees paid by the org sponsor | |
 | I-014 | Test filing, thread and officer actions from the browser with Lace on Preview | human + agent | doing | M2 | A report filed and answered through the live site | E-009 (filed and acknowledged; reporter reply pending) |
 | I-013 | README as proof (setup, architecture, privacy model, how to test) | agent | done | M4 | presubmit passes the README checks | E-012 |
-| I-015 | Demo video (3 min, narrated) and AKINDO submission | agent + human | doing | M4 | Video plays logged out; platform shows submitted | Video built 2026-11-30 (D-008); upload and submit by the human |
+| I-015 | Demo video (3 min, narrated) and AKINDO submission | agent + human | doing | M4 | Video plays logged out; platform shows submitted | Video on YouTube, reachable logged out (D-009, E-012); AKINDO submission by the human |
 | I-016 | Cold first load of the counter takes up to about 90 s in a fresh browser | | parked | | Counter lights within 10 s on a cold cache | E-011 |

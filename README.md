@@ -1,6 +1,6 @@
 # Sotto: anonymous insider reports, with a response clock anyone can verify
 
-**[Live response clock](https://sotto-ivory.vercel.app)** (Midnight Preview, no wallet needed) · **Contract:** [`078fa4f3…814624`](deployments/preview.json) on Preview · **Video:** _uploading_ · **Deck:** [PDF](docs/sotto-deck.pdf)
+**[Live response clock](https://sotto-ivory.vercel.app)** (Midnight Preview, no wallet needed) · **Contract:** [`078fa4f3…814624`](deployments/preview.json) on Preview · **Video:** [2:39 demo](https://youtu.be/qERrBKdCIKI) · **Deck:** [PDF](docs/sotto-deck.pdf)
 
 ![The public counter on Midnight Preview: 2 reports received, 1 acknowledged on time, 1 overdue](docs/deck/img/counter.png)
 

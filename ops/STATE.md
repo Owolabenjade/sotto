@@ -1,6 +1,6 @@
 # STATE
 
-Updated (UTC): 2026-11-30T09:50Z
+Updated (UTC): 2026-11-30T12:45Z
 Verified at commit: 061bfa4 plus this session's docs, deck and README changes
 Phase: Ship (M4). Deadline 2026-11-30T15:00Z.
 
@@ -17,16 +17,14 @@ Phase: Ship (M4). Deadline 2026-11-30T15:00Z.
 - Reporter's own Lace wallet pays fees, which can link reports to it (I-012).
 
 ## In progress
-- I-015: video upload to YouTube and the AKINDO submission (human).
+- I-015: the AKINDO submission (human). Video is up: https://youtu.be/qERrBKdCIKI (unlisted, E-012). Final presubmit: 0 errors (E-012).
 
 ## Next action
-1. Human: upload .video/sotto-demo.mp4 to YouTube (unlisted) with the SRT; send the URL.
-2. Agent: put the URL in README and ops/SUBMISSION.md (VIDEO_URL), rerun presubmit, commit and push.
-3. Human: AKINDO: create the team page "Sotto", register the product, paste ops/SUBMISSION.md, upload the deck and cover, submit before 15:00Z; screenshot the submitted state.
-4. Agent: record the confirmation in EVIDENCE, `git tag submission && git push --tags`.
+1. Human: AKINDO: create the team page "Sotto", register the product, paste ops/SUBMISSION.md, upload the deck and cover, submit before 15:00Z; screenshot the submitted state.
+2. Agent: record the confirmation in EVIDENCE, `git tag submission && git push --tags`.
 
 ## Blockers and waiting on
-- YouTube upload and the AKINDO submission are the human's (rules: entries submitted personally).
+- The AKINDO submission is the human's (rules: entries submitted personally).
 
 ## Open unknowns
 - Exact AKINDO product form fields beyond the team page (not seen; drafted from the rules page).

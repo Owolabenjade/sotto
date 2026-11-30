@@ -113,3 +113,12 @@ Method: Open the counter, read the page text; in (b) capture /#/clock, /#/report
 Result: Counter: 2 reports received, 1 of 1 acknowledged within 7 days, 1 overdue now, 6 current members. Cases: dfdd0c…e619 received Nov 19 12:34 PM, acknowledged after 16 min, feedback due Feb 17, ON TIME; 0e0ea7…f838 received Nov 19 12:07 PM, 4 days overdue, DELAYED. In (b) the page still showed "Warming up the counter" at 15 s and 30 s (three attempts, headless and headful, no console errors or failed requests logged), and was lit when read at 90 s.
 Label: OBSERVED
 Limits: The cold-load cause (runtime download or indexer latency) was not isolated; one network, one machine. Who filed the two cases on this contract was not recorded at the time (E-009 was on the first contract 0b0a90a0…).
+
+## E-012: Final pre-submission check; demo video public on YouTube
+Date (UTC): 2026-11-30T12:40Z
+Commit: 04c8aea plus the README video link (pushed in the commit that adds this entry)
+Environment: Windows 11, Node 22, hackathon skill presubmit.mjs with --online; curl with a browser user agent.
+Method: `node presubmit.mjs --dir . --online`; YouTube oEmbed for https://youtu.be/qERrBKdCIKI; curl the two links presubmit could not confirm.
+Result: 0 errors, 5 warnings. Video reachable logged out (oEmbed title "Sotto demo", unlisted upload of .video/sotto-demo.mp4, 2:39). Warnings: midnight.network and docs.midnight.network answer 429 to scripted requests (also with a browser user agent); the two uncommitted files were the edits this commit adds; C-011 and C-017 are planned and worded as plans.
+Label: OBSERVED
+Limits: oEmbed proves the video is public or unlisted, not that it plays to the end; the two 429 links were not opened in a browser. The live site was not reloaded in this run (last read E-011).
