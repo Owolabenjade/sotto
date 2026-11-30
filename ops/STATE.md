@@ -8,7 +8,7 @@ Phase: Ship (M4). Deadline 2026-11-30T15:00Z.
 - Contract (transientHash revision, 7 circuits) compiles; simulator 30/30 and devnet 6/6 with real proofs (E-010).
 - Preview contract 078fa4f3…9814624: 6 members, 2 cases (1 acknowledged after 16 min, 1 delayed). Public counter reads it with no wallet (E-011).
 - Browser filing through Lace on Preview; officer decrypt, acknowledge and ask via scripts/officer.ts (E-009, first contract).
-- Deck: docs/sotto-deck.pdf (source docs/deck/index.html). Video: .video/sotto-demo.mp4, 3:09, captions .video/sotto-demo.srt (local only, .git/info/exclude).
+- Deck: docs/sotto-deck.pdf (source docs/deck/index.html). Video: .video/sotto-demo.mp4, 2:39 screen recording of the live product, voice Dayo (D-009), captions .video/sotto-demo.srt (local only, .git/info/exclude).
 - Submission text: ops/SUBMISSION.md.
 
 ## Broken or known issues

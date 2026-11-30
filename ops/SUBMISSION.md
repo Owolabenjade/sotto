@@ -11,7 +11,7 @@ AKINDO flow (observed): "Submit" says "No products to submit" until a team page 
 |---|---|
 | GitHub | https://github.com/Owolabenjade/sotto |
 | Live demo | https://sotto-ivory.vercel.app |
-| Demo video | VIDEO_URL (YouTube, unlisted; file `.video/sotto-demo.mp4`, 3:09, captions `.video/sotto-demo.srt`) |
+| Demo video | VIDEO_URL (YouTube, unlisted; file `.video/sotto-demo.mp4`, 2:39, screen recording of the live product, captions `.video/sotto-demo.srt`) |
 | Slide deck | https://github.com/Owolabenjade/sotto/blob/main/docs/sotto-deck.pdf (upload `docs/sotto-deck.pdf` if the form takes a file) |
 | Contract (Midnight Preview) | 078fa4f33ac3aff1b1540d35a338f3651652c419f1631e0d1224117ab9814624 |
 | Cover image | `docs/deck/img/cover.png` (1920x1080) |

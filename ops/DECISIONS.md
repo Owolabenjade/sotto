@@ -60,8 +60,16 @@ Consequences: Member keys and case ids are only valid for contracts compiled wit
 
 ## D-008: Ship the Wave 3 video as narrated stills of the live site, without the officer desk
 Date (UTC): 2026-11-30T09:45Z
-Status: accepted
+Status: superseded by D-009
 Context: Deadline 2026-11-30T15:00Z, video not yet recorded. The human asked the agent to make it with the human's ElevenLabs voice. Headless capture of the live site works after a cold load of about 90 s (E-011). Showing the officer desk with cases opened would mean loading the demo officer keys into a page, which the human declined for this session.
 Decision: A 3:09 video of real 1080p captures of the live site (counter, cases, report, officer pages) and deck slides, narrated with ElevenLabs voice "Daniel" (premade), assembled with ffmpeg; captions as SRT. Every spoken claim maps to a CLAIMS row. The officer page is shown without keys.
 Alternatives: The human screen-records with their own voice (most personal, costs the human 30-45 min); Creative Claw cloud render (credits, more steps); load officer keys on a localhost copy (declined).
 Consequences: The video shows the officer desk only as its entry screen; officer actions are described, and proved in E-009 and the devnet run. The narration voice is synthetic, which the YouTube description says.
+
+## D-009: Video is a screen recording of the live product, narrated by a young Nigerian male voice
+Date (UTC): 2026-11-30T10:45Z
+Status: accepted (supersedes D-008)
+Context: The human asked for a demo of the product instead of slides and stills, and for a Nigerian voice from a young man.
+Decision: Record the live site in a real Chrome window over CDP (Page.startScreencast, 1920x1080, scripted cursor, clicks and scrolls; .video/record.mjs), paced to narration from ElevenLabs voice "Dayo - Clear, Direct and Natural" (Nigerian, young, male). Scenes: live counter, cases, credential creation on Report, officer desk, the fileReport circuit and the evidence log on GitHub, counter again; one 4 s end card. 2:39.
+Alternatives: Keep D-008's stills (rejected by the human); film filing through Lace (needs the human's wallet unlock and approval).
+Consequences: Filing through Lace is described and cited (E-009), not shown on screen. The credential created on camera is a throwaway in a temporary browser profile, never registered. Screencast frames arrive at 15 to 21 fps during motion.
