@@ -22,17 +22,17 @@ The single flow that must work every time. Everything else is optional.
 | M1 | Tracer bullet | Steps 1-2 run end to end, ugly, on a public URL against Preview; smoke check passes | Tracer bullet | done (E-004, E-008) |
 | M2 | Core | Steps 1-5 complete with real transactions; simulator tests cover member, non-member, double report, revoked, ack, reply | Feature freeze | todo |
 | M3 | Hardened | Loading, empty and error states on the demo path; design floor passes; benchmark gaps fixed or disclosed | Video recorded | todo |
-| M4 | Shipped | README, deck, video and AKINDO submission done; presubmit passes; platform shows submitted | Submitted | todo |
+| M4 | Shipped | README, deck, video and AKINDO submission done; presubmit passes; platform shows submitted | Submitted | doing (README, deck, video done; upload and submission pending) |
 
 Status: todo | doing | done | cut
 
 ## Targeted tracks and prizes
 | Track or prize | Requirement (verbatim, with source) | Where we meet it | Status |
 |---|---|---|---|
-| Midnight Buildathon Wave 3 grant pool (US$5,000, split by points) | "Include at least one Compact contract that compiles successfully." (program page pasted 2026-11-16) | `contract/sotto.compact` | todo |
-| same | "The repository must include the midnightntwrk label on GitHub." | repo topics | todo |
+| Midnight Buildathon Wave 3 grant pool (US$5,000, split by points) | "Include at least one Compact contract that compiles successfully." (program page pasted 2026-11-16) | `contract/sotto.compact` | done (E-004, E-010) |
+| same | "The repository must include the midnightntwrk label on GitHub." | repo topics | done (I-002) |
 | same | Midnight code "publicly available under the Apache License 2.0" | LICENSE | done |
-| same | Public repo, README, slide deck, demo video, progress description | M4 | todo |
+| same | Public repo, README, slide deck, demo video, progress description | README, docs/sotto-deck.pdf, video, ops/SUBMISSION.md | doing |
 
 ## Out of scope
 - Attribute proofs (department, seniority), evidence attestation, rewards or payouts.

@@ -104,3 +104,12 @@ Method: research/hash-probe/sotto-transient.compact (persistentHash replaced by 
 Result: prover keys, persistent vs transient: fileReport 45,098,477 vs 11,281,849 bytes; reporterMessage 11,278,989 vs 1,774,643; officerMessage 11,279,059 vs 1,774,715; acknowledge 11,278,654 vs 889,587; closeCase 11,278,890 vs 889,823; enrol and revoke unchanged (about 11.28 MB, Merkle tree hashing). Simulator 30/30. Devnet 6/6 in 200.6s: deploy 16.7s, enrol 3 members 78.7s, file report 26.8s (E-004: 29.4s), acknowledge + question + reply 56.2s (E-004: 70.5s), revoked member rejected 20.2s.
 Label: OBSERVED
 Limits: One run each, so the timing differences are indicative, not statistically tested. Wall time includes wallet fee proofs, submission and block waits, which the hash swap does not change. The first devnet attempt failed at deploy with "Invalid Transaction: Custom error: 171" on a chain left running since 2026-11-18; a fresh chain passed. transientHash is not guaranteed stable across compiler versions.
+
+## E-011: Live counter on Preview read with no wallet; cold first load is slow
+Date (UTC): 2026-11-30T09:03Z and 09:17Z
+Commit: 061bfa4 (site build deployed 2026-11-19)
+Environment: https://sotto-ivory.vercel.app, contract 078fa4f3…9814624 on Midnight Preview. (a) The human's Chrome via the claude-in-chrome extension, warm cache. (b) A fresh Chrome profile driven over CDP (.video/shoot.mjs, local only), 1440x810 at 4/3 scale, headless and headful.
+Method: Open the counter, read the page text; in (b) capture /#/clock, /#/report and /#/officer after waiting.
+Result: Counter: 2 reports received, 1 of 1 acknowledged within 7 days, 1 overdue now, 6 current members. Cases: dfdd0c…e619 received Nov 19 12:34 PM, acknowledged after 16 min, feedback due Feb 17, ON TIME; 0e0ea7…f838 received Nov 19 12:07 PM, 4 days overdue, DELAYED. In (b) the page still showed "Warming up the counter" at 15 s and 30 s (three attempts, headless and headful, no console errors or failed requests logged), and was lit when read at 90 s.
+Label: OBSERVED
+Limits: The cold-load cause (runtime download or indexer latency) was not isolated; one network, one machine. Who filed the two cases on this contract was not recorded at the time (E-009 was on the first contract 0b0a90a0…).

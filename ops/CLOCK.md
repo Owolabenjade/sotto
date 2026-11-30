@@ -27,3 +27,5 @@ Sleep, travel, classes, work. Plan the gates around these.
 | 2026-11-16T15:46Z | 2026-11-16T17:00Z | agent + human | Research, Gate A (idea A), Gate B (Sotto), foundation init, repo pushed | Dependencies |
 | 2026-11-17T23:00Z | 2026-11-18T00:40Z | agent | Contract v1, sim 28/28 (E-003), devnet 6/6 (E-004), UI written | Preview deploy |
 | 2026-11-18T12:04Z | 2026-11-18T13:20Z | agent + human | Faucet funding, hosting (E-005), UX pass, directive check and feedback-clock fix (E-006, E-007), Preview deploy and live page (E-008). Tracer bullet gate met. | Lace test, sponsorship |
+| 2026-11-19T10:00Z | 2026-11-19T17:35Z | agent + human | Browser filing through Lace (E-009), transientHash and redeploy (E-010), UI redesign rounds (commits 8441251…061bfa4). Handoff docs not updated that day. | Ship |
+| 2026-11-30T08:55Z | | agent + human | Late ship session: Video, Submitted gates missed. Live check (E-011), deck, narrated video (D-008), README and claims fixes, SUBMISSION.md | Human uploads video and submits by 15:00Z |

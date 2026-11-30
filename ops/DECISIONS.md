@@ -57,3 +57,11 @@ Context: The human asked to shorten proving time; a browser filing took about 16
 Decision: officerKey, memberKey, caseNullifier, reporterTag and messageKey use transientHash (E-010).
 Alternatives: keep persistentHash (stable across compiler upgrades, 4-12x larger circuits); reduce Merkle depth (caps the registry below 1,024 members).
 Consequences: Member keys and case ids are only valid for contracts compiled with the same toolchain; a compiler upgrade means re-enrolment. Preview redeployed; existing members re-register.
+
+## D-008: Ship the Wave 3 video as narrated stills of the live site, without the officer desk
+Date (UTC): 2026-11-30T09:45Z
+Status: accepted
+Context: Deadline 2026-11-30T15:00Z, video not yet recorded. The human asked the agent to make it with the human's ElevenLabs voice. Headless capture of the live site works after a cold load of about 90 s (E-011). Showing the officer desk with cases opened would mean loading the demo officer keys into a page, which the human declined for this session.
+Decision: A 3:09 video of real 1080p captures of the live site (counter, cases, report, officer pages) and deck slides, narrated with ElevenLabs voice "Daniel" (premade), assembled with ffmpeg; captions as SRT. Every spoken claim maps to a CLAIMS row. The officer page is shown without keys.
+Alternatives: The human screen-records with their own voice (most personal, costs the human 30-45 min); Creative Claw cloud render (credits, more steps); load officer keys on a localhost copy (declined).
+Consequences: The video shows the officer desk only as its entry screen; officer actions are described, and proved in E-009 and the devnet run. The narration voice is synthetic, which the YouTube description says.

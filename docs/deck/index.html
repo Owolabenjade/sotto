@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sotto deck</title>
+<style>
+@font-face { font-family: "Big Shoulders Display"; src: url(../../ui/src/fonts/big-shoulders-display-latin.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Saira"; src: url(../../ui/src/fonts/saira-latin.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Saira Semi Condensed"; src: url(../../ui/src/fonts/saira-semi-condensed-600-latin.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Saira Semi Condensed"; src: url(../../ui/src/fonts/saira-semi-condensed-700-latin.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Nixie One"; src: url(../../ui/src/fonts/nixie-one-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; src: url(../../ui/src/fonts/jetbrains-mono-latin.woff2) format("woff2"); font-weight: 100 900; }
+:root {
+  --chassis: #0f0e0d; --housing: #111214; --plate: #202327; --mesh: #3a3d42; --rule: #23252a;
+  --steel: #6d7178; --glass: #b9bec5; --ink: #ebe7df; --ink2: #bdb9b1; --ink3: #9a968e;
+  --plasma: #ff8a00; --plasma-soft: #ffb35c; --ontime: #6fd696; --late: #ff5a3c;
+}
+@page { size: 1440px 810px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--chassis); color: var(--ink); font: 400 22px/1.5 Saira, system-ui, sans-serif; font-feature-settings: "tnum"; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1440px; height: 810px; position: relative; overflow: hidden; padding: 72px 96px 64px; page-break-after: always; break-after: page;
+  background: radial-gradient(120% 90% at 85% 0%, #17130f 0%, var(--chassis) 55%); display: flex; flex-direction: column; }
+.only .slide:not(.on) { display: none; }
+.kicker { font: 600 16px/1.2 "Saira Semi Condensed", Saira, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--plasma); display: flex; align-items: center; gap: 14px; }
+.kicker::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--plasma); box-shadow: 0 0 6px var(--plasma); }
+h1, h2 { font-family: "Big Shoulders Display", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; line-height: 1; color: var(--glass); }
+h1 { font-size: 150px; }
+h2 { font-size: 62px; margin: 18px 0 34px; max-width: 1150px; }
+h3 { font: 700 19px/1.2 "Saira Semi Condensed", Saira, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
+p, li { color: var(--ink2); }
+strong { color: var(--ink); font-weight: 600; }
+.lede { font-size: 30px; line-height: 1.4; font-weight: 500; color: var(--ink); max-width: 1000px; }
+.plate { background: var(--plate); border-radius: 6px; padding: 26px 30px; box-shadow: 0 1px 0 #050506, 0 12px 18px rgb(0 0 0 / .55); position: relative; }
+.plate::before, .plate::after { content: ""; position: absolute; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--mesh); }
+.plate::before { left: 9px; } .plate::after { right: 9px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.mono { font-family: "JetBrains Mono", monospace; font-size: .86em; color: var(--plasma-soft); }
+ul { list-style: none; }
+li { position: relative; padding-left: 26px; margin: 8px 0; }
+li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--steel); }
+li.on::before { background: var(--ontime); box-shadow: 0 0 6px var(--ontime); }
+li.late::before { background: var(--late); box-shadow: 0 0 6px var(--late); }
+li.lit::before { background: var(--plasma); box-shadow: 0 0 6px var(--plasma); }
+.shot { border-radius: 6px; border: 1px solid var(--mesh); box-shadow: 0 16px 22px rgb(0 0 0 / .6); display: block; width: 100%; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; font: 600 14px/1 "Saira Semi Condensed", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--ink3); }
+.num { font-family: "Nixie One", Saira, sans-serif; color: var(--plasma-soft); text-shadow: 0 0 4px rgb(255 179 92 / .9), 0 0 14px rgb(255 138 0 / .75), 0 0 32px rgb(255 100 0 / .45); font-size: 88px; line-height: 1; }
+.stat .label { font: 600 15px/1.3 "Saira Semi Condensed", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--glass); margin-top: 14px; }
+.stat p { font-size: 18px; margin-top: 8px; }
+.tag { display: inline-block; font: 600 13px/1 "Saira Semi Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--glass); border: 1px solid var(--mesh); border-radius: 3px; padding: 6px 9px; margin-right: 10px; }
+.flow { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 22px; align-items: stretch; }
+.flow .plate h3 { color: var(--plasma); }
+.flow li { font-size: 19px; margin: 7px 0; }
+.arrow { color: var(--plasma); font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 20px; }
+td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink2); }
+td:first-child { color: var(--ink); font-weight: 600; width: 34%; }
+</style>
+</head>
+<body>
+
+<!-- 1 Title -->
+<section class="slide">
+  <div class="kicker">Midnight Buildathon · Wave 3</div>
+  <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;margin-top:44px">
+    <div>
+      <h1>Sotto</h1>
+      <p class="lede" style="margin-top:28px">Anonymous insider reports, with a response clock anyone can verify.</p>
+      <p style="margin-top:30px;font-size:20px">A whistleblowing channel on Midnight. Employees prove they work there without saying who they are. The company's response deadlines sit on the public ledger.</p>
+    </div>
+    <img class="shot" src="img/counter.png" alt="Sotto public counter: 1 report late">
+  </div>
+  <div class="foot"><span>sotto-ivory.vercel.app</span><span>github.com/Owolabenjade/sotto</span><span>Apache-2.0</span></div>
+</section>
+
+<!-- 2 Problem -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>The law sets the clock. Nobody outside can read it.</h2>
+  <div class="grid2">
+    <div class="plate">
+      <h3>EU Whistleblowing Directive 2019/1937</h3>
+      <ul>
+        <li class="lit">Private companies with <strong>50 or more workers</strong> must run an internal reporting channel <span class="mono">Art. 8(3)</span></li>
+        <li class="lit">Acknowledge each report within <strong>7 days</strong> <span class="mono">Art. 9(1)(b)</span></li>
+        <li class="lit">Give feedback within <strong>3 months</strong> of the acknowledgement <span class="mono">Art. 9(1)(f)</span></li>
+      </ul>
+    </div>
+    <div class="plate">
+      <h3>Why channels fail</h3>
+      <ul>
+        <li class="late"><strong>Reporters don't trust them.</strong> Today's tools ask the employee to trust the operator with their identity.</li>
+        <li class="late"><strong>Nobody can check them.</strong> Outside the company, there is no way to tell whether reports are answered on time.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Sotto</span><span>02</span></div>
+</section>
+
+<!-- 3 Product -->
+<section class="slide">
+  <div class="kicker">The product</div>
+  <h2>Proofs instead of trust</h2>
+  <div class="grid3">
+    <div class="plate"><h3>Verified, anonymous</h3><p>A report is accepted only from a credential in the current member registry. The proof says nothing about which member filed it.</p></div>
+    <div class="plate"><h3>A conversation</h3><p>The officer asks follow-up questions; the reporter answers on the same case, still anonymous, even after leaving the company.</p></div>
+    <div class="plate"><h3>A public clock</h3><p>Anyone can read, from the ledger, how many reports were acknowledged within 7 days and how many are overdue. No wallet needed.</p></div>
+  </div>
+  <p style="margin-top:34px;font-size:20px"><strong>Who it is for:</strong> compliance teams at EU companies that must run this channel anyway, and the employees, works councils and regulators who want to know it is answered.</p>
+  <div class="foot"><span>Sotto</span><span>03</span></div>
+</section>
+
+<!-- 4 How it works -->
+<section class="slide">
+  <div class="kicker">How it works</div>
+  <h2>Public clock, sealed reporter</h2>
+  <div class="flow">
+    <div class="plate"><h3>Employee browser</h3><ul>
+      <li>Secret made here, never leaves</li>
+      <li>Gives the officer only <span class="mono">memberKey = H(secret)</span>, once</li>
+      <li>Seals the report to the officer's X25519 key</li>
+      <li>Proves: my key is a leaf of the registry root</li></ul></div>
+    <div class="plate"><h3>Midnight ledger (public)</h3><ul>
+      <li class="lit">Merkle root of member keys</li>
+      <li class="lit">Case id = nullifier of secret, 30-day period, contract: one report per member per period</li>
+      <li class="lit">Timestamps checked against block time (±15 min)</li>
+      <li class="lit">Ciphertext only; on-time and late counters</li></ul></div>
+    <div class="plate"><h3>Compliance officer</h3><ul>
+      <li>Enrols and revokes member keys</li>
+      <li>Opens the sealed report</li>
+      <li>Acknowledges: on time or late, by the contract</li>
+      <li>Asks; the reporter answers by proving authorship of the case</li></ul></div>
+  </div>
+  <div class="grid2" style="margin-top:26px;font-size:19px">
+    <p><span class="tag">On the counter</span>when each report arrived and was answered, that the reporter was a member</p>
+    <p><span class="tag">Sealed</span>which member filed, what any report says, the member's secret</p>
+  </div>
+  <div class="foot"><span>Sotto</span><span>04</span></div>
+</section>
+
+<!-- 5 Built on Midnight -->
+<section class="slide">
+  <div class="kicker">Built on Midnight</div>
+  <h2>The product depends on the dual ledger</h2>
+  <table>
+    <tr><td>Compact contract, 7 circuits</td><td><span class="mono">contract/sotto.compact</span>: enrol, revoke, fileReport, acknowledge, officerMessage, reporterMessage, closeCase</td></tr>
+    <tr><td>Private witnesses</td><td>The member's secret feeds the membership and authorship proofs and never leaves the device</td></tr>
+    <tr><td>MerkleTree + nullifier</td><td>Anonymous membership, one report per member per 30-day period, revocation by leaf overwrite</td></tr>
+    <tr><td>transientHash</td><td>Circuit-friendly hash instead of SHA-256: circuits 4 to 12 times smaller</td></tr>
+    <tr><td>blockTimeGte / blockTimeLt</td><td>Deadlines on the public clock are bound to block time</td></tr>
+    <tr><td>Midnight.js, Lace DApp connector</td><td>Proving and submitting from the browser; the counter reads the indexer with no wallet</td></tr>
+  </table>
+  <div class="foot"><span>Sotto</span><span>05</span></div>
+</section>
+
+<!-- 6 Screens -->
+<section class="slide">
+  <div class="kicker">Live on Midnight Preview</div>
+  <h2 style="margin-bottom:26px">Reporter side, public side</h2>
+  <div class="grid2">
+    <div><img class="shot" src="img/report.png" alt="Report page: create a credential"><p style="margin-top:14px;font-size:18px"><strong>Report.</strong> Create a credential, give the member key once, file through Lace.</p></div>
+    <div><img class="shot" src="img/counter-3.png" alt="Cases on the channel with on-time and delayed status"><p style="margin-top:14px;font-size:18px"><strong>Counter.</strong> One case acknowledged after 16 min; one past its 7 days, marked delayed for everyone.</p></div>
+  </div>
+  <div class="foot"><span>sotto-ivory.vercel.app</span><span>06</span></div>
+</section>
+
+<!-- 7 Proof -->
+<section class="slide">
+  <div class="kicker">Proof</div>
+  <h2>Every claim has a check behind it</h2>
+  <div class="grid3" style="gap:28px">
+    <div class="stat plate"><div class="num">30/30</div><div class="label">Simulator suite</div><p>Every guard, the response clock, the thread, revocation, no secret in public state</p></div>
+    <div class="stat plate"><div class="num">6/6</div><div class="label">Local devnet, real proofs</div><p>Deploy, enrol, anonymous report, duplicate rejected, ack, two-way thread, revoked member rejected</p></div>
+    <div class="stat plate"><div class="num">26.8s</div><div class="label">To file a report</div><p>Proof, fee and block wait on the local devnet (one run)</p></div>
+  </div>
+  <ul style="margin-top:28px;font-size:20px">
+    <li class="on">Deployed on Midnight Preview: contract <span class="mono">078fa4…814624</span>, 6 members, 2 cases, read by the public page</li>
+    <li class="on">A report filed through Lace in a real browser on Preview, decrypted and acknowledged by the officer</li>
+  </ul>
+  <div class="foot"><span>Evidence log: ops/EVIDENCE.md</span><span>07</span></div>
+</section>
+
+<!-- 8 Limits -->
+<section class="slide">
+  <div class="kicker">What is real and what is not</div>
+  <h2>Honest limits</h2>
+  <div class="grid2">
+    <div class="plate"><h3>Real</h3><ul>
+      <li class="on">Compact contract, proofs and transactions on Preview and a local network</li>
+      <li class="on">Browser filing through the Lace wallet</li>
+      <li class="on">Public counter read live from the indexer</li></ul></div>
+    <div class="plate"><h3>Not yet</h3><ul>
+      <li class="late">The reporter's own Lace wallet pays the fee, which can link that wallet's reports. Organisation-paid fees are next.</li>
+      <li class="late">The officer registers member keys by hand: no HR or SSO import.</li>
+      <li class="late">Acme Logistics GmbH is a demo organisation.</li></ul></div>
+  </div>
+  <div class="foot"><span>Sotto</span><span>08</span></div>
+</section>
+
+<!-- 9 Market -->
+<section class="slide">
+  <div class="kicker">Business and adoption</div>
+  <h2>A channel companies already have to run</h2>
+  <div class="grid3">
+    <div class="plate"><h3>Who buys</h3><p>Compliance and legal teams at EU private companies with 50 or more workers. The obligation exists already; Sotto competes on trust, not on persuading anyone they need a channel.</p></div>
+    <div class="plate"><h3>Why switch</h3><p>A channel employees can verify is anonymous, and a public record that it is answered on time, to show staff, works councils and regulators.</p></div>
+    <div class="plate"><h3>Adoption path</h3><ul style="font-size:19px">
+      <li class="lit">Pilot with one compliance team</li>
+      <li class="lit">Organisation pays every fee</li>
+      <li class="lit">Member keys imported from HR</li>
+      <li class="lit">Hosted channel per organisation</li></ul></div>
+  </div>
+  <div class="foot"><span>Sotto</span><span>09</span></div>
+</section>
+
+<!-- 10 Wave progress and next -->
+<section class="slide">
+  <div class="kicker">Wave 3 progress and next milestone</div>
+  <h2 style="margin-bottom:28px">Built this Wave, from zero</h2>
+  <div class="grid2">
+    <div class="plate"><h3>Done in Wave 3 (started 16 Nov)</h3><ul style="font-size:19px">
+      <li class="on">Compact contract with 7 circuits and the Directive's two deadlines</li>
+      <li class="on">30-test simulator suite; 6-step devnet run with real proofs</li>
+      <li class="on">Deployed on Preview; public counter with no wallet</li>
+      <li class="on">Browser filing through Lace; officer CLI</li>
+      <li class="on">Circuits 4 to 12 times smaller with transientHash</li></ul></div>
+    <div class="plate"><h3>Next milestone</h3><ul style="font-size:19px">
+      <li class="lit"><strong>Organisation-paid fees</strong> (DUST sponsorship), so no reporter wallet appears on chain</li>
+      <li class="lit"><strong>Officer desk in the browser</strong> end to end, with HR import of member keys</li>
+      <li class="lit"><strong>A pilot</strong> with one EU compliance team, and what it teaches us about pricing</li></ul></div>
+  </div>
+  <div class="foot"><span>sotto-ivory.vercel.app</span><span>github.com/Owolabenjade/sotto</span></div>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get('s');
+  if (n) { document.body.classList.add('only'); document.querySelectorAll('.slide')[n - 1]?.classList.add('on'); }
+</script>
+</body>
+</html>
