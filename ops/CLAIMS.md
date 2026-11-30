@@ -24,3 +24,5 @@ A `verified` row cites at least one evidence ID that exists in EVIDENCE.
 | C-016 | "Acknowledge each report within 7 days (Art. 9(1)(b)); give feedback within 3 months of the acknowledgement (Art. 9(1)(f)); 50 or more workers (Art. 8(3))" | Deck slide 2, video scene 2 | E-006 | verified |
 | C-017 | Next milestone: organisation-paid fees, officer desk end to end with HR import, a pilot with one EU compliance team | README What's next, deck slide 10, video scene 8, submission form | Plans, worded as next steps | planned |
 | C-018 | "In a fresh browser the counter can take up to about 90 seconds to light up" | README Try it | E-011 | verified |
+| C-019 | "The first browser filing through Lace took 165 s end to end, 69 s of it generating the proof" | AKINDO About, Challenges | E-009 (screenshots: proof 69 s, accepted at 165 s) | verified |
+| C-020 | "Many tutorials and samples target ledger 8, which no public network runs"; "a compiler upgrade means re-enrolment" | AKINDO About, Challenges | ops/DEPENDENCIES.md (support matrix read 2026-11-16, DERIVED); D-007 consequences (DERIVED) | verified |
